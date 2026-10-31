@@ -16,7 +16,7 @@ the real app on a device, through a debug-only in-app bridge that answers only r
 launch that started it (a fresh token per launch), so what you assert headlessly is what the app does.
 
 This is the Kotlin port of [agentctl-ios](https://github.com/olbartek/agentctl-ios). Both implement the same
-contract, [CONTRACT.md](https://github.com/olbartek/agentctl-android/blob/main/CONTRACT.md) (version 4): the same script prints the same bytes in both. This repository's
+contract, [CONTRACT.md](https://github.com/olbartek/agentctl-android/blob/main/CONTRACT.md) (version 5): the same script prints the same bytes in both. This repository's
 suite runs every example in the contract and compares the output byte for byte.
 
 ```
@@ -53,7 +53,7 @@ expect cooldown=2 pending=1 error=cooldown
 This one is from [`examples/tinyapp/scenarios/save-cooldown.appctl`](https://github.com/olbartek/agentctl-android/blob/main/examples/tinyapp/scenarios/save-cooldown.appctl).
 `./tinyctl test` runs it, and so does this repository's own test suite.
 
-The current version is **0.11.0**, released on 2026-10-31 ([what changed](Releases)).
+The current version is **0.12.0**, released on 2026-10-31 ([what changed](Releases)).
 
 ## Pages
 
@@ -133,13 +133,13 @@ release APK carries none of them.
 // the app module
 implementation(project(":feature-screens"))               // your screens, on agentctl-core
 debugImplementation(project(":app-agentctl-config"))      // your AppCtlConfig, on agentctl-runtime
-debugImplementation("com.github.olbartek.agentctl-android:agentctl-bridge:0.11.0")
+debugImplementation("com.github.olbartek.agentctl-android:agentctl-bridge:0.12.0")
 
 // the CLI module (application plugin)
-implementation("com.github.olbartek.agentctl-android:agentctl-cli:0.11.0")
+implementation("com.github.olbartek.agentctl-android:agentctl-cli:0.12.0")
 
 // a test source set
-testImplementation("com.github.olbartek.agentctl-android:agentctl-test-support:0.11.0")
+testImplementation("com.github.olbartek.agentctl-android:agentctl-test-support:0.12.0")
 ```
 
 The project names are placeholders; [TinyApp's Android app](https://github.com/olbartek/agentctl-android/blob/main/examples/tinyapp-android/build.gradle.kts) takes
